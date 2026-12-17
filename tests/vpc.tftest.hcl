@@ -144,13 +144,22 @@ run "flow_logs_enabled_by_default" {
 }
 
 run "flow_logs_policy_is_scoped_to_log_group" {
-  command = plan
+  # Applied against the mocked provider so the log group gets an ARN. The
+  # `override_during` argument that would supply one at plan time needs a newer
+  # Terraform than the oldest version this repo's CI supports.
+  command = apply
 
   override_resource {
-    target          = aws_cloudwatch_log_group.flow_logs[0]
-    override_during = plan
+    target = aws_cloudwatch_log_group.flow_logs[0]
     values = {
       arn = "arn:aws:logs:us-east-1:123456789012:log-group:/test/flow-logs"
+    }
+  }
+
+  override_resource {
+    target = aws_iam_role.flow_logs[0]
+    values = {
+      arn = "arn:aws:iam::123456789012:role/test-flow-logs"
     }
   }
 
