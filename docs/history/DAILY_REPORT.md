@@ -1,3 +1,7 @@
+> **Historical log.** This is a point-in-time build log from the date below,
+> kept for history. It is not current documentation and may no longer match
+> the module — see the root `README.md` for up-to-date information.
+
 # Daily Report — terraform-aws-vpc
 
 Date: 2026-07-29
