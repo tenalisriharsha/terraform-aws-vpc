@@ -27,6 +27,7 @@ variable "cidr_block" {
 variable "azs" {
   description = "List of availability zones to spread subnets across. Length must match the subnet lists."
   type        = list(string)
+  nullable    = false
 
   validation {
     condition     = length(var.azs) >= 1 && length(var.azs) <= 6
@@ -37,11 +38,13 @@ variable "azs" {
 variable "public_subnets" {
   description = "List of CIDR blocks for public subnets, one per AZ."
   type        = list(string)
+  nullable    = false
 }
 
 variable "private_subnets" {
   description = "List of CIDR blocks for private subnets, one per AZ."
   type        = list(string)
+  nullable    = false
 }
 
 variable "enable_nat_gateway" {
