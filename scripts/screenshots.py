@@ -58,7 +58,12 @@ SGR = re.compile(r"\x1b\[([0-9;]*)m")
 
 def font(bold=False):
     name = "DejaVuSansMono-Bold.ttf" if bold else "DejaVuSansMono.ttf"
-    for d in ("/usr/share/fonts/truetype/dejavu", "/Library/Fonts", "C:/Windows/Fonts"):
+    for d in (
+        os.path.join(ROOT, "scripts", "fonts"),
+        "/usr/share/fonts/truetype/dejavu",
+        "/Library/Fonts",
+        "C:/Windows/Fonts",
+    ):
         path = os.path.join(d, name)
         if os.path.exists(path):
             return ImageFont.truetype(path, FONT_SIZE)
