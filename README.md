@@ -162,11 +162,17 @@ terraform init -backend=false   # downloads the AWS provider
 terraform fmt -recursive        # format
 terraform validate              # static validation
 terraform test                  # run the test suite (mocked, no credentials)
+for f in tests/*.test.sh; do bash "$f"; done  # repo-specific regression scripts
 ```
 
 The test suite in [`tests/vpc.tftest.hcl`](tests/vpc.tftest.hcl) runs 18 plan
 scenarios against a mocked AWS provider: subnet topology, NAT gateway modes,
 route tables, flow logs, IAM roles, tag propagation, and input validation.
+
+CI also runs every script under [`tests/`](tests) matching `*.test.sh`: these
+are repo-specific regression checks (e.g. that the README and screenshots
+stay in sync with the real test suite) that aren't expressible as
+`terraform test` assertions.
 
 To regenerate the screenshots in `docs/screenshots/` after a change, run
 `python3 scripts/screenshots.py` (requires Pillow).
