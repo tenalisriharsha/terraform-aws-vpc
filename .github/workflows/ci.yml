@@ -30,6 +30,11 @@ jobs:
       - run: terraform test
       - run: terraform -chdir=examples/complete init -backend=false -input=false
       - run: terraform -chdir=examples/complete validate
+      - name: Run regression test scripts
+        run: |
+          for f in tests/*.test.sh; do
+            bash "$f"
+          done
 
   # Every other job above only runs `plan`/`validate` against a mocked
   # provider, so attributes AWS computes at apply time (resource IDs, ARNs,
